@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Professeur {
@@ -16,6 +17,9 @@ public class Professeur {
 	private String nomProfesseur;
 	private Double salaireProfesseur;
 	private Date dateCreation;
+	
+	@ManyToOne
+	private Matiere matiere;
 	
 	public Professeur() {
 		super();
@@ -57,6 +61,14 @@ public class Professeur {
 	public String toString() {
 		return "Professeur [idProfesseur=" + idProfesseur + ", nomProfesseur=" + nomProfesseur + ", salaireProfesseur="
 				+ salaireProfesseur + ", dateCreation=" + dateCreation + "]";
+	}
+
+	public Matiere getMatiere() {
+		return matiere;
+	}
+
+	public void setMatiere(Matiere matiere) {
+		this.matiere = matiere;
 	}
 	
 	

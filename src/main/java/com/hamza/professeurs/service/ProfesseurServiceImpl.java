@@ -7,6 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import com.hamza.professeurs.entities.Matiere;
 import com.hamza.professeurs.entities.Professeur;
 import com.hamza.professeurs.repos.ProfesseurRepository;
 
@@ -51,6 +52,41 @@ public class ProfesseurServiceImpl implements ProfesseurService{
 	@Override
 	public Page<Professeur> getAllProfesseurParPage(int page, int size) {
 		return professeurRepository.findAll(PageRequest.of(page, size));
+	}
+
+	@Override
+	public List<Professeur> findByNomProfesseur(String nom) {
+		return professeurRepository.findByNomProfesseur(nom);
+	}
+
+	@Override
+	public List<Professeur> findByNomProfesseurContains(String nom) {
+		return professeurRepository.findByNomProfesseurContains(nom);
+	}
+
+	@Override
+	public List<Professeur> findByNomSalaire(String nom, Double salaire) {
+		return professeurRepository.findByNomSalaire(nom, salaire);
+	}
+
+	@Override
+	public List<Professeur> findByMatiere(Matiere matiere) {
+		return professeurRepository.findByMatiere(matiere);
+	}
+
+	@Override
+	public List<Professeur> findByMatiereIdMat(Long id) {
+		return professeurRepository.findByMatiereIdMat(id);
+	}
+
+	@Override
+	public List<Professeur> findByOrderByNomProfesseurAsc() {
+		return professeurRepository.findByOrderByNomProfesseurAsc();
+	}
+
+	@Override
+	public List<Professeur> trierProfesseurNomSalaire() {
+		return professeurRepository.trierProfesseurNomSalaire();
 	}
 
 }
