@@ -22,12 +22,21 @@
 						<th>ID</th>
 						<th>Nom Professeur</th>
 						<th>Salaire</th>
+						<th>Date</th>
+						<th>Matiere</th>
 						<th>Action</th>
 					</tr>
 					<tr th:each="p:${professeurs.content}">
 						<td th:text="${p.idProfesseur}"></td>
 						<td th:text="${p.nomProfesseur}"></td>
 						<td th:text="${p.salaireProfesseur}"></td>
+						<td th:text="${p.dateCreation}"></td>
+						
+						<td th:if= "${!#strings.isEmpty(p.matiere)}" th:text="${p.matiere.nomMat}"></td> 
+						 <td th:if= "${#strings.isEmpty(p.matiere)}" th:text="${'Pas de Matiere'}"></td>
+						
+						<td><a class="btn btn-success"
+						th:href="@{modifierProfesseur(id=${p.idProfesseur},page=${currentPage},size=${size})}">Editer</a></td>
 						<td><a class="btn btn-danger" onclick="return confirm('Etes-vous sûr ?')" th:href="@{supprimerProfesseur(id=${p.idProfesseur}, 
 						page=${currentPage},size=${size})}">Supprimer</a></td>
 					</tr>

@@ -24,4 +24,7 @@ public interface ProfesseurService {
 	List<Professeur> findByMatiereIdMat(Long id);
 	List<Professeur> findByOrderByNomProfesseurAsc();
 	List<Professeur> trierProfesseurNomSalaire();
+	
+	
+	List<Matiere> getAllMatieres();
 }

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.hamza.professeurs.entities.Matiere;
 import com.hamza.professeurs.entities.Professeur;
+import com.hamza.professeurs.repos.MatiereRepository;
 import com.hamza.professeurs.repos.ProfesseurRepository;
 
 @Service
@@ -16,6 +17,9 @@ public class ProfesseurServiceImpl implements ProfesseurService{
 	
 	@Autowired
 	ProfesseurRepository professeurRepository;
+	
+	@Autowired
+	MatiereRepository matiereRepository;
 	
 	@Override
 	public Professeur saveProfesseur(Professeur p) {
@@ -87,6 +91,11 @@ public class ProfesseurServiceImpl implements ProfesseurService{
 	@Override
 	public List<Professeur> trierProfesseurNomSalaire() {
 		return professeurRepository.trierProfesseurNomSalaire();
+	}
+
+	@Override
+	public List<Matiere> getAllMatieres() {
+		return matiereRepository.findAll();
 	}
 
 }

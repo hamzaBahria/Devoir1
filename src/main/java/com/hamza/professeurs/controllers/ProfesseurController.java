@@ -8,11 +8,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import com.hamza.professeurs.entities.Matiere;
 import com.hamza.professeurs.entities.Professeur;
 import com.hamza.professeurs.service.ProfesseurService;
+
+import jakarta.validation.Valid;
 
 @Controller
 public class ProfesseurController {
@@ -33,22 +38,37 @@ public class ProfesseurController {
 	}
 
 	@RequestMapping("/showCreate")
-	public String showCreate() {
-		return "createProfesseur";
+	public String showCreate(ModelMap modelMap) {
+		List<Matiere> mats = professeurService.getAllMatieres();
+		modelMap.addAttribute("professeur", new Professeur());
+		modelMap.addAttribute("mode", "new");
+		modelMap.addAttribute("matieres", mats);
+		return "formProfesseur";
 	}
 
 	@RequestMapping("/saveProfesseur")
-	public String saveProfesseur(@ModelAttribute("professeur") Professeur professeur, @RequestParam("date") String date,
-			ModelMap modelMap) throws ParseException {
-		//conversion de la date 
-		SimpleDateFormat dateformat = new SimpleDateFormat("yyyy-MM-dd");
-		Date dateCreation = dateformat.parse(String.valueOf(date));
-		professeur.setDateCreation(dateCreation);
-
-		Professeur saveProduit = professeurService.saveProfesseur(professeur);
-		String msg = "produit enregistré avec Id " + saveProduit.getIdProfesseur();
-		modelMap.addAttribute("msg", msg);
-		return "createProduit";
+	public String saveProfesseur(@Valid Professeur professeur, BindingResult bindingResult,
+			@RequestParam (name="page",defaultValue = "0") int page,
+			  @RequestParam (name="size", defaultValue = "2") int size) 
+	{
+		int currentPage;
+		boolean isNew = false;
+		if (bindingResult.hasErrors()) return "formProfesseur";
+		
+		if (professeur.getIdProfesseur()==null) // ajout
+			isNew = true;
+			
+		professeurService.saveProfesseur(professeur);
+		
+		if (isNew) //ajout
+		{
+		Page<Professeur> profs = professeurService.getAllProfesseurParPage(page, size);
+		currentPage = profs.getTotalPages()-1;
+		}
+		else //modif
+		currentPage=page;
+		
+		return ("redirect:/ListeProfesseurs?page="+currentPage+"&size="+size);
 	}
 
 	@RequestMapping("/supprimerProfesseur")
@@ -67,10 +87,17 @@ public class ProfesseurController {
 	}
 
 	@RequestMapping("/modifierProfesseur")
-	public String editerProfesseur(@RequestParam("id") Long id, ModelMap modelMap) {
+	public String editerProfesseur(@RequestParam("id") Long id, ModelMap modelMap,
+			@RequestParam (name="page",defaultValue = "0") int page,
+			  @RequestParam (name="size", defaultValue = "2") int size)  {
 		Professeur p = professeurService.getProfesseur(id);
+		List<Matiere> mats = professeurService.getAllMatieres();
 		modelMap.addAttribute("professeur", p);
-		return "editerProfesseur";
+		modelMap.addAttribute("mode", "edit");
+		modelMap.addAttribute("matieres", mats);
+		modelMap.addAttribute("page", page);
+		modelMap.addAttribute("size", size);
+		return "formProfesseur";
 	}
 
 	@RequestMapping("/updateProfesseur")

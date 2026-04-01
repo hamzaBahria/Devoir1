@@ -29,4 +29,5 @@ public interface ProfesseurRepository extends JpaRepository<Professeur, Long> {
 	
 	@Query("select p from Professeur p order by p.nomProfesseur ASC, p.salaireProfesseur DESC")
 	List<Professeur> trierProfesseurNomSalaire ();
+	
 }
